@@ -1,0 +1,105 @@
+D1-baseline|	4347a2763defef0a857d538da02c86f1
+D1-baseline|--print-clusters	75165b17e565f6812251c68a87ab8867
+D1-baseline|--seq-id	92296c8d11b60aebcc2f3ced0ff5eac9
+D1-baseline|--tidy	7cdac7f3ca437910f1dc45c01dc5cd0b
+D1-baseline|--auto-tau	4347a2763defef0a857d538da02c86f1
+D1-baseline|--approx	4347a2763defef0a857d538da02c86f1
+D1-baseline|--exact-max 10	4347a2763defef0a857d538da02c86f1
+D10-length-40|	83e3205b8529d6bc4e11bbbe4209e637
+D10-length-40|--print-clusters	ba0aee6bd81d85ebbd485db577ef6afd
+D10-length-40|--seq-id	5ee48b0eb9047da4ce83c4ed595dfab2
+D10-length-40|--tidy	6fc7112855c1f77e7500a9c6ec8450fd
+D10-length-40|--auto-tau	83e3205b8529d6bc4e11bbbe4209e637
+D10-length-40|--approx	f00a5e3b24cc98a4cbb5bbd88ce59392
+D10-length-40|--exact-max 10	254b8723ee4039d55b6f5602c41a02b7
+D11-scale-2000|	b26185dbf21bc59a82267588c6a63394
+D11-scale-2000|--print-clusters	12f7e6be9bbfc821fd1f151c62653462
+D11-scale-2000|--seq-id	edfb3642b32ea513c92c39e9d72c3a5d
+D11-scale-2000|--tidy	aa37bfef0493753161755d9ca4212f85
+D11-scale-2000|--auto-tau	b26185dbf21bc59a82267588c6a63394
+D11-scale-2000|--approx	c269c204021025ca7ee1788cf6930508
+D11-scale-2000|--exact-max 10	d7368c6923899978641196e9b33bab39
+D2-noise-6pct|	8f200a2532067a2ac1a487c493452323
+D2-noise-6pct|--print-clusters	affd3a58b450715a514aa81be2ddf65e
+D2-noise-6pct|--seq-id	071ad955e212f79672210fddaa206d6e
+D2-noise-6pct|--tidy	fcea3a1867f7f1f895df27aab7ab63cf
+D2-noise-6pct|--auto-tau	8f200a2532067a2ac1a487c493452323
+D2-noise-6pct|--approx	0e7b882d31c447114b59d9a2e759ebf5
+D2-noise-6pct|--exact-max 10	db36ded2df1abb9bd999d5b716c2bbfa
+D3-noise-10pct|	926e20ce68add5e62bf7367e23431c87
+D3-noise-10pct|--print-clusters	80d5ca4c38a42ceeafd9e95230e0c8b4
+D3-noise-10pct|--seq-id	f31032b3658d982d76196251c7638a40
+D3-noise-10pct|--tidy	2fd3cfd98a78f0b2ee6a4f264316f431
+D3-noise-10pct|--auto-tau	926e20ce68add5e62bf7367e23431c87
+D3-noise-10pct|--approx	149b680a3882ede245869539eadaf299
+D3-noise-10pct|--exact-max 10	ff2755a7ea1ee3c4e7afe20a2f205bf3
+D4-indel-dominant|	47e7867628771cb05f4c0662228a7fe8
+D4-indel-dominant|--print-clusters	456aa337219ca9fbc06d1097a2bb1190
+D4-indel-dominant|--seq-id	75e72d853cb45277ab4c15cdd81f5756
+D4-indel-dominant|--tidy	1e73ee51a8c11b53520324b24227ff5a
+D4-indel-dominant|--auto-tau	47e7867628771cb05f4c0662228a7fe8
+D4-indel-dominant|--approx	779086c80dfc0cbd3711d58acaa04050
+D4-indel-dominant|--exact-max 10	eb297f263ff833dcd526e0faa3fa7666
+D5-subst-dominant|	c2fa3802032893ee2f6aa46669d55071
+D5-subst-dominant|--print-clusters	c125fb46154471ca74c92e9acd95de74
+D5-subst-dominant|--seq-id	5481117635c3140775adc6383b115b87
+D5-subst-dominant|--tidy	3e6b14efa57f807de749b505795949b4
+D5-subst-dominant|--auto-tau	c2fa3802032893ee2f6aa46669d55071
+D5-subst-dominant|--approx	a526370df86df8a324aacd591ad08e1a
+D5-subst-dominant|--exact-max 10	f2d99861df7026100611ee0674d1b7be
+D6-depth-20|	4d01b7a6233b60cc0e68ef031a334ee1
+D6-depth-20|--print-clusters	80a336ff567c2fde748ab600ac04116a
+D6-depth-20|--seq-id	31f28bb526f44b852b4c2f3afa7c6a81
+D6-depth-20|--tidy	63474b4ac31195d55a30bfe262545d59
+D6-depth-20|--auto-tau	4d01b7a6233b60cc0e68ef031a334ee1
+D6-depth-20|--approx	d40fd74b94b79b44146f3dc24d4d3d08
+D6-depth-20|--exact-max 10	7a4d9a34d5670a3fd2121b4d6933527b
+D7-depth-3|	5351acfdc034e2479e14b2eb857e8d8e
+D7-depth-3|--print-clusters	8a80e78af72a0f4c3e900a2afb2cc03a
+D7-depth-3|--seq-id	9f3aa3a0704587867e247347a9141a7f
+D7-depth-3|--tidy	7bf97456d3af341d3daa9e44723c8739
+D7-depth-3|--auto-tau	5351acfdc034e2479e14b2eb857e8d8e
+D7-depth-3|--approx	42533f8df22d26af1698ce77d1af9a5f
+D7-depth-3|--exact-max 10	c550460d9e88cb575e25d6cf64c96df7
+D8-depth-jitter|	2aa3779a1a48ab54d3a012b04f1fe177
+D8-depth-jitter|--print-clusters	cf2dd102dfb72e5ff1b5427b7657f423
+D8-depth-jitter|--seq-id	8a099d1186ea3c4d1de3d2288427721f
+D8-depth-jitter|--tidy	6b184334f9b9cc063b49213b3b94cb65
+D8-depth-jitter|--auto-tau	2aa3779a1a48ab54d3a012b04f1fe177
+D8-depth-jitter|--approx	40c2244a9be4ab89e184ff49211c3d82
+D8-depth-jitter|--exact-max 10	52bf810e9a1d194a86fb946300072275
+D9-length-150|	c15122b256479f74c962b9bc06704e92
+D9-length-150|--print-clusters	f8ef4ac11e91e5a2580f35bf4019e0bc
+D9-length-150|--seq-id	de77137a2bdbeff46235d25a8eab3730
+D9-length-150|--tidy	2fa1bf9ac046d7920dce077ed7131c36
+D9-length-150|--auto-tau	8701c4d03867bcabf4647573a19fb20b
+D9-length-150|--approx	c15122b256479f74c962b9bc06704e92
+D9-length-150|--exact-max 10	c15122b256479f74c962b9bc06704e92
+L110_p06|	3195be43b5b60215f1d6a44d0d5417a6
+L110_p06|--print-clusters	7a2016908f5e243752bd0ee3914af017
+L110_p06|--seq-id	45d4ce67e22d75541dc73488e5bae119
+L110_p06|--tidy	7c67c956991cb1532618f84f399df81e
+L110_p06|--auto-tau	ef783a5e880ef051df3edbb605db093e
+L110_p06|--approx	3195be43b5b60215f1d6a44d0d5417a6
+L110_p06|--exact-max 10	3195be43b5b60215f1d6a44d0d5417a6
+L40_p05|	a2a227bd4e00aa320a6e3b70e66aa185
+L40_p05|--print-clusters	a67b5307fc7f65fe6fe3396c1803784a
+L40_p05|--seq-id	5c6fef4d50a472597839a6c47048dfa9
+L40_p05|--tidy	7225eacb417fb44bf322d97bf5ca24f6
+L40_p05|--auto-tau	a2a227bd4e00aa320a6e3b70e66aa185
+L40_p05|--approx	bb1b561b452e3926eb8924a4fb206832
+L40_p05|--exact-max 10	1768d5f161aac3a7163dd08fea3ace6d
+L60_p06|	e04fa4468f3b9a0b1b96619718d29e5e
+L60_p06|--print-clusters	74803bbf52190ce50cc5eb372a8255bc
+L60_p06|--seq-id	9dec37d610bf8ba2ecc6fa7f891cd978
+L60_p06|--tidy	6508ab240779cf855c7557d585f1ead4
+L60_p06|--auto-tau	e04fa4468f3b9a0b1b96619718d29e5e
+L60_p06|--approx	3a69bfd5d33ad00bc9a8f08887118f8c
+L60_p06|--exact-max 10	85b58167bda2208c4ebaeede8ead4683
+L60_p10|	1c8e7389ddcbeddfc627939b1c3ac738
+L60_p10|--print-clusters	ec92253dcd1d9e1eba3f6124043e294a
+L60_p10|--seq-id	1d5c8aa9ff0cabf54cfda8d4db741666
+L60_p10|--tidy	ff98aec3133bff98110a15d608cf83e6
+L60_p10|--auto-tau	1c8e7389ddcbeddfc627939b1c3ac738
+L60_p10|--approx	71da17f14f7a6bd84fb468d991c6c9cf
+L60_p10|--exact-max 10	8d055cfd6aa7cac81eac9df892eb7c12
