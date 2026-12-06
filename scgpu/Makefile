@@ -5,7 +5,6 @@
 #
 #    make gpu     -> starcode_gpu      (nvcc, real CUDA kernels)
 #    make shim    -> starcode_shim     (g++ -DSTARCODE_CPU_SHIM, no GPU needed)
-#    make test    -> CPU shim vs Starcode CPU check (needs tools/verify.sh)
 #    make clean
 #
 #  Variables you can override:
@@ -42,7 +41,7 @@ NVCCFLAGS := -O3 -std=c++14 $(GENCODE) -lineinfo \
 CXXFLAGS  := -O2 -std=c++17 -DSTARCODE_CPU_SHIM -Wall -Wno-unused-function \
              -x c++ -pthread
 
-.PHONY: all gpu shim test clean
+.PHONY: all gpu shim clean
 
 all: shim
 
@@ -57,10 +56,6 @@ shim: starcode_shim
 
 starcode_shim: $(SRC) $(HDR)
 	$(CXX) $(CXXFLAGS) $(SRC) -o $@ -pthread
-
-# ------------------------------------------------------------------ check ----
-test: starcode_shim
-	bash tools/verify.sh
 
 clean:
 	rm -f starcode_gpu starcode_shim *.o

@@ -72,16 +72,13 @@
  *  uint64_t is `unsigned long` -- same width, but a DIFFERENT type, so a
  *  direct call fails overload resolution ("no instance of overloaded
  *  function"). The recast is safe: both are 8 bytes, unsigned, and share the
- *  same alignment. In emulation mode, the shim already has a uint64_t
- *  version. */
-#if defined(STARCODE_CPU_SHIM)
-  #define CAS64(p, cmp, val)  atomicCAS((p), (cmp), (val))
-#else
-  #define CAS64(p, cmp, val)                                              \
-      ((uint64_t)atomicCAS((unsigned long long *)(p),                     \
-                           (unsigned long long)(cmp),                     \
-                           (unsigned long long)(val)))
-#endif
+ *  same alignment. The CPU shim declares the same unsigned long long
+ *  overload, so the recast is used in both builds (on macOS uint64_t is
+ *  already unsigned long long, on Linux it is not). */
+#define CAS64(p, cmp, val)                                                \
+    ((uint64_t)atomicCAS((unsigned long long *)(p),                       \
+                         (unsigned long long)(cmp),                       \
+                         (unsigned long long)(val)))
 #define KEY_BIT   (1ULL << 63)
 #define EMPTY_KEY 0ULL
 
