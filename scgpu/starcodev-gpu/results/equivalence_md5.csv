@@ -1,0 +1,14 @@
+dataset,subset,unique_sequences,path,md5_print_clusters
+microsoft,12.5%,34659,exact,af82b079b25f01489cce08e642165155
+microsoft,25%,67375,exact,4fd736043bae8da4c2edb78155ac315d
+microsoft,50%,133040,exact,abdb6101f3d20d4cb2e299dd54efb554
+microsoft,75%,200472,exact,106604c1af3e1f3004edd1524ffa9d60
+microsoft,100%,267558,exact,718f7ff76d71bd70838fca8cdb285ecb
+jeong_op2_r1,0.5%,46604,exact,e9ad9d7f11f0ab226731d487cb3282d1
+jeong_op2_r1,1%,73964,exact,79a8cbc2b6fb0d4586a696a47a455df3
+jeong_op2_r1,2%,124139,exact,1fe4d0a37ee42d423c6b4db2a9252006
+jeong_op2_r1,6.25%,325767,exact,c5bbde3d83290fb43f59f9aaef196f66
+jeong_op2_r1,12.5%,613982,exact,c3eb663b79e8b061b4f99deb1ff09bfa
+jeong_op2_r1,25%,1170146,exact,4329baff74112555b2ebf31532baa495
+jeong_op2_r1,50%,2216961,exact,3047621126852e3cfaaf7e0369d7c0f3
+jeong_op2_r1,100%,4116426,filtered,0be1d33efd019ba2197a0c84ed1578ed

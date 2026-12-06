@@ -1,0 +1,14 @@
+kernel_group,stage,microsoft_s,jeong_op2_r1_s,e2e_hac_q8_s,e2e_fast_q8_s
+k_s1_pairs,S1,0.753 (30.6%),16.199 (20.5%),6.841 (8.0%),6.337 (1.0%)
+"k_anchor_keys, radix sort, k_bucket_heads, k_bucket_end","S1, S4",0.062 (2.5%),1.179 (1.5%),1.005 (1.2%),1.470 (0.2%)
+"k_uf_init, k_uf_labels","S1, S3",< 0.001,< 0.001,< 0.001,< 0.001
+"k_medoid_pairs, k_medoid_pick, k_consensus, k_s2_align",S2,0.136 (5.5%),6.998 (8.9%),2.419 (2.8%),0.210 (0.0%)
+"k_build_peq, k_all_pairs",H,0.136 (5.5%),,,3.942 (0.6%)
+"k_s3_union, k_s3_cpost, k_csr_degree, k_csr_fill",S3,< 0.001,,,< 0.001
+"k_s4_best_init, k_s4_pairs",S4 filter,0.141 (5.7%),1.955 (2.5%),1.232 (1.4%),1.189 (0.2%)
+"k_s4_local, k_s4_full_min/tie/final",S4 exact check,0.055 (2.2%),,,522.810 (85.7%)
+all kernels,,1.283 (52.2%),26.330 (33.3%),11.496 (13.5%),535.957 (87.8%)
+"outside kernels (host, transfers, initialisation)",,1.174 (47.8%),52.687 (66.7%),73.543 (86.5%),74.362 (12.2%)
+Nsight session,,2.458,79.017,85.039,610.319
+memcpy transfers,,0.017,0.349,0.263,0.322
+path,,exact,filtered,filtered,exact

@@ -1,0 +1,6 @@
+subset	clusters	sequences	reads	fingerprint	thesis_fingerprint_starcode_v1.4	produced_by
+0125	9410	34659	34967	6852c8a0872efcc5	6852c8a0872efcc5	starcode_mt_shim
+0250	18683	67375	67913	3ecb0176d50509f7	3ecb0176d50509f7	starcode_mt_shim
+0500	37129	133040	134115	79bbb98416095d06	79bbb98416095d06	starcode_mt_shim
+0750	55673	200472	202070	7a8311a82eee7c82	7a8311a82eee7c82	starcode_mt_shim
+1000	74435	267558	269709	2fc1e7b8933c39cb	2fc1e7b8933c39cb	starcode_mt_shim

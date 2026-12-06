@@ -1,0 +1,71 @@
+# Microsoft clustered-nanopore set (269,709 reads), macOS laptop (M1 Pro, 8 CPU threads, no GPU)
+# command: <bin> --print-clusters --seq-id [--auto-tau | --approx] -i full.lf.in
+# stderr logs compared after dropping the running/device/wall-time lines
+
+## mode: default
+### starcodev_seq
+running starcodev-v2.0 (sequential C)
+269709 input lines, 267558 distinct reads
+S1: 10066 cores, 64364 orphans, 75.94% of distinct reads in cores (anchor occurrences: 4)
+H: 10066 consensus, 1738259 pairs within 55, peak d=55, gap d=21..23, ceiling C=24
+S3: 10066 consensus -> 9780 components at tau_cons=20, closest pair across components d=24
+S4: 62981 of 64364 orphans absorbed at tau_abs=16; 43739 proven by 2d < 24, 19242 checked against neighbours, 1383 full scans; 0 moved to another component, 0 found only by the exact check, 0 left alone on a tie
+done: 11163 clusters from 267558 distinct reads
+### starcodev_shim
+running starcodev-v2.0-gpu
+device: CPU shim, 8 threads (no GPU)
+269709 input lines, 267558 distinct reads
+S1: 10066 cores, 64364 orphans, 75.94% of distinct reads in cores (anchor occurrences: 4)
+H: 10066 consensus, 1738259 pairs within 55, peak d=55, gap d=21..23, ceiling C=24
+S3: 10066 consensus -> 9780 components at tau_cons=20, closest pair across components d=24
+S4: 62981 of 64364 orphans absorbed at tau_abs=16; 43739 proven by 2d < 24, 19242 checked against neighbours, 1383 full scans; 0 moved to another component, 0 found only by the exact check, 0 left alone on a tie
+done: 11163 clusters from 267558 distinct reads
+wall time (s): S1 10.32, S2 1.63, H 12.54, S3 0.00, S4 6.07, total 30.71
+real 30.95
+user 133.77
+sys 1.38
+RESULT: output files byte-identical (707c3653c4744ce1e24ca01b6126de43); logs identical
+
+## mode: --auto-tau
+### starcodev_seq
+running starcodev-v2.0 (sequential C)
+269709 input lines, 267558 distinct reads
+S1: 10066 cores, 64364 orphans, 75.94% of distinct reads in cores (anchor occurrences: 4)
+H: 10066 consensus, 1738259 pairs within 55, peak d=55, gap d=21..23, ceiling C=24
+auto-tau: tau_abs=tau_cons=17 (margin 0.25)
+S3: 10066 consensus -> 9780 components at tau_cons=17, closest pair across components d=24
+S4: 63173 of 64364 orphans absorbed at tau_abs=17; 43739 proven by 2d < 24, 19434 checked against neighbours, 1191 full scans; 0 moved to another component, 0 found only by the exact check, 0 left alone on a tie
+done: 10971 clusters from 267558 distinct reads
+### starcodev_shim
+running starcodev-v2.0-gpu
+device: CPU shim, 8 threads (no GPU)
+269709 input lines, 267558 distinct reads
+S1: 10066 cores, 64364 orphans, 75.94% of distinct reads in cores (anchor occurrences: 4)
+H: 10066 consensus, 1738259 pairs within 55, peak d=55, gap d=21..23, ceiling C=24
+auto-tau: tau_abs=tau_cons=17 (margin 0.25)
+S3: 10066 consensus -> 9780 components at tau_cons=17, closest pair across components d=24
+S4: 63173 of 64364 orphans absorbed at tau_abs=17; 43739 proven by 2d < 24, 19434 checked against neighbours, 1191 full scans; 0 moved to another component, 0 found only by the exact check, 0 left alone on a tie
+done: 10971 clusters from 267558 distinct reads
+wall time (s): S1 11.51, S2 1.77, H 30.23, S3 0.00, S4 5.83, total 49.48
+real 49.80
+user 193.70
+sys 2.26
+RESULT: output files byte-identical (98b7087a376a60ba1092b44f4fcf7e4f); logs identical
+
+## mode: --approx
+### starcodev_seq
+running starcodev-v2.0 (sequential C)
+269709 input lines, 267558 distinct reads
+S1: 10066 cores, 64364 orphans, 75.94% of distinct reads in cores (anchor occurrences: 1)
+done: 11163 clusters from 267558 distinct reads
+### starcodev_shim
+running starcodev-v2.0-gpu
+device: CPU shim, 8 threads (no GPU)
+269709 input lines, 267558 distinct reads
+S1: 10066 cores, 64364 orphans, 75.94% of distinct reads in cores (anchor occurrences: 1)
+done: 11163 clusters from 267558 distinct reads
+wall time (s): S1 8.18, S2 1.70, H 0.00, S3 0.00, S4 0.00, total 12.17
+real 12.54
+user 42.14
+sys 0.98
+RESULT: output files byte-identical (707c3653c4744ce1e24ca01b6126de43); logs identical
