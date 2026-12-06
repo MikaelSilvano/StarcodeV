@@ -5,9 +5,9 @@
 # --auto-tau and with --approx. The stderr logs are compared too, after dropping the lines
 # that legitimately differ (version, device, timing).
 #
-#   sh tests/equiv.sh [input files...]      (default: tests/data/*.in)
+#   sh tests/equiv.sh [input files...]      (default: ../datasets/synthetic/*.in)
 #
-# Writes tests/out/equiv.tsv and exits non-zero on any difference.
+# Writes tests/out/equiv.txt and exits non-zero on any difference.
 set -u
 cd "$(dirname "$0")/.."
 BINS=""
@@ -15,9 +15,9 @@ BINS=""
 [ -x ./starcodev_shim ] && BINS="$BINS ./starcodev_shim"
 [ -n "${EQUIV_BINS:-}" ] && BINS="$EQUIV_BINS"
 [ -x ./starcodev_seq ] || { echo "build starcodev_seq first (make seq)"; exit 2; }
-if [ $# -gt 0 ]; then INPUTS="$*"; else INPUTS=$(ls tests/data/*.in); fi
+if [ $# -gt 0 ]; then INPUTS="$*"; else INPUTS=$(ls ../datasets/synthetic/*.in); fi
 mkdir -p tests/out
-TSV=tests/out/equiv.tsv
+TSV=tests/out/equiv.txt
 printf 'input\tmode\tbinary\toutput\tlog\tseq_s\tbin_s\n' > "$TSV"
 fail=0
 strip() { grep -v -e '^running ' -e '^device: ' -e '^wall time' "$1"; }

@@ -30,7 +30,7 @@ make gpu seq > "$R/build.log" 2>&1 || { echo "build failed, see $R/build.log"; t
 
 # 1) synthetic sets: GPU against the sequential build (default, --auto-tau, --approx)
 EQUIV_BINS=./starcodev_gpu sh tests/equiv.sh > "$R/equiv.txt" 2>&1
-cp tests/out/equiv.tsv "$R/equiv.tsv"
+cp tests/out/equiv.txt "$R/equiv.txt"
 
 # 2) Microsoft set
 if [ -n "$MS" ] && [ -f "$MS" ]; then

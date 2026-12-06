@@ -1,0 +1,9 @@
+condition,subset,reads,programs_that_finished,clusters,fingerprint
+e2e_hac_q8,100%,raw,starcodev_pthread_1_thread + starcodev_pthread_8_threads + starcodev_gpu,326294,02411e8264be4f87
+e2e_hac_q8,100%,trimmed,starcodev_pthread_1_thread + starcodev_pthread_8_threads + starcodev_gpu,247039,29adcf28021e20c0
+e2e_fast_q8,100%,raw,starcodev_gpu,1698760,3b92ee514d852283
+e2e_fast_q8,100%,trimmed,starcodev_gpu,923390,559a4ddd7bbe68af
+e2e_fast_qlow,100%,raw,starcodev_pthread_1_thread + starcodev_pthread_8_threads + starcodev_gpu,584921,cdefde970d56f903
+e2e_fast_qlow,100%,trimmed,starcodev_pthread_1_thread + starcodev_pthread_8_threads + starcodev_gpu,582269,27f37931cf332e5a
+e2e_hac_qlow,100%,raw,starcodev_pthread_1_thread + starcodev_pthread_8_threads + starcodev_gpu,247188,8651b891bed5be55
+e2e_hac_qlow,100%,trimmed,starcodev_pthread_1_thread + starcodev_pthread_8_threads + starcodev_gpu,245929,c185e1ebd8514479

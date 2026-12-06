@@ -1,0 +1,5 @@
+program,dataset,slope_b,subset_range,points,note
+StarcodeV GPU,microsoft,0.33,12.5%-100%,5,
+StarcodeV GPU,jeong_op2_r1,0.70,0.5%-50%,7,exact path only
+StarcodeV GPU,e2e_hac_q8,0.90,1%-25%,5,exact path only
+StarcodeV GPU,e2e_fast_q8,1.40,1%-100%,8,
