@@ -1,6 +1,0 @@
-subset	program	status	wall_s	clusters	mixed	A0.9	A1.0	md5_print_clusters
-ms_0125	starcodev_shim	ok	4.10	1414	0	0.975904	0.948594	af82b079b25f01489cce08e642165155
-ms_0250	starcodev_shim	ok	9.21	2826	0	0.975541	0.948677	4fd736043bae8da4c2edb78155ac315d
-ms_0500	starcodev_shim	ok	27.58	5611	0	0.975551	0.949699	abdb6101f3d20d4cb2e299dd54efb554
-ms_0750	starcodev_shim	ok	48.94	8387	0	0.976095	0.950321	106604c1af3e1f3004edd1524ffa9d60
-ms_1000	starcodev_shim	ok	73.99	11163	0	0.976262	0.950621	718f7ff76d71bd70838fca8cdb285ecb

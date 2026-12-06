@@ -1,3 +1,0 @@
-program,T1_s,serial_part_s,serial_fraction_percent,amdahl_limit_1_over_f,amdahl_bound_8_threads,measured_speedup_2_threads,measured_speedup_4_threads,measured_speedup_8_threads
-"Starcode v1.4, default tries (3 to 25)",3421.10,0.31,0.0090,11157,7.99,2.43,5.83,18.02
-"Starcode v1.4, 25 tries",1216.81,0.32,0.026,3840,7.99,1.97,3.66,6.41

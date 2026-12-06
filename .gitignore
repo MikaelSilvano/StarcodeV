@@ -1,0 +1,32 @@
+# build products
+build/
+starcodev-pt/starcodev
+starcodev-gpu/starcodev_gpu
+starcodev-gpu/starcodev_seq
+starcodev-gpu/starcodev_shim
+scgpu_mt/starcode_gpu_mt
+scgpu_mt/starcode_mt_shim
+scgpu/starcode_gpu
+scgpu/starcode_shim
+*.o
+
+# local test and benchmark output
+tests/out/
+runs/
+results_*/
+*.out
+
+# datasets rebuilt by datasets/*/scripts/download_*.sh
+datasets/*/raw/
+datasets/microsoft/*.in
+datasets/microsoft/*.labels
+datasets/jeong/*
+!datasets/jeong/MANIFEST.txt
+!datasets/jeong/scripts/
+datasets/e2e/*
+!datasets/e2e/MANIFEST.txt
+!datasets/e2e/scripts/
+
+# cluster files of the large datasets (run_summary.txt stays)
+*/results/jeong/clusters_*
+*/results/e2e_*/clusters_*

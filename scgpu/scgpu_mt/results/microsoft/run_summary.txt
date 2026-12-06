@@ -1,6 +1,0 @@
-subset	program	status	wall_s	clusters	mixed	A0.9	A1.0	fingerprint
-ms_0125	starcode_mt_shim	ok	3.47	9410	0	0.069076	0.015261	6852c8a0872efcc5
-ms_0250	starcode_mt_shim	ok	7.04	18683	0	0.066961	0.014435	3ecb0176d50509f7
-ms_0500	starcode_mt_shim	ok	14.62	37129	0	0.062325	0.013427	79bbb98416095d06
-ms_0750	starcode_mt_shim	ok	22.60	55673	0	0.059562	0.012954	7a8311a82eee7c82
-ms_1000	starcode_mt_shim	ok	31.45	74435	0	0.059295	0.012921	2fc1e7b8933c39cb

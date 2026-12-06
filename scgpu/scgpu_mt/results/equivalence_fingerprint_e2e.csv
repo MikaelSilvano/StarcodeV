@@ -1,9 +1,0 @@
-condition,subset,reads,programs_that_finished,clusters,fingerprint
-e2e_hac_q8,100%,raw,starcode_gpu_multi_trie,845033,d6a630b9f24c95e4
-e2e_hac_q8,100%,trimmed,starcode_gpu_multi_trie,563353,cbcb16fbb6170438
-e2e_fast_q8,100%,raw,starcode_gpu_multi_trie,2063733,cc477df74bbd3431
-e2e_fast_q8,100%,trimmed,starcode_gpu_multi_trie,1716866,733eba75acdf9d3b
-e2e_fast_qlow,100%,raw,starcode_1_thread + starcode_8_threads + starcode_gpu_multi_trie,584932,3a333886a3b0da1d
-e2e_fast_qlow,100%,trimmed,starcode_8_threads + starcode_gpu_multi_trie,584028,b33b90e3f7e09a2b
-e2e_hac_qlow,100%,raw,starcode_1_thread + starcode_8_threads + starcode_gpu_multi_trie,247227,2801ec7e7e085a4c
-e2e_hac_qlow,100%,trimmed,starcode_1_thread + starcode_8_threads + starcode_gpu_multi_trie,246464,3574c42465e90515

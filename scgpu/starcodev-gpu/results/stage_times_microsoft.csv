@@ -1,6 +1,0 @@
-stage,gpu_kernel_s,kernels,over_pthread_1_thread,over_pthread_8_threads
-S1,0.753,k_s1_pairs,59.8,8.0
-S2,0.136,"k_medoid_pairs, k_medoid_pick, k_consensus, k_s2_align",22.4,2.9
-H,0.136,"k_build_peq, k_all_pairs",330.2,43.8
-S4,0.196,filter + exact check,95.2,13.1
-total,2.458,Nsight session,45.5,6.1
