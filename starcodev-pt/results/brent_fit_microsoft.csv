@@ -1,0 +1,6 @@
+part,T1_s,fitted_work_s,fitted_span_s,span_over_T1_percent,parallelism_work_over_span,max_relative_error_percent,predicted_T8_s,measured_T8_s
+total,111.72,109.83,1.893,1.69,58.0,3.7,15.62,15.07
+S1,45.06,44.37,0.765,1.70,58.0,4.2,6.31,6.06
+S2,3.05,3.02,0.026,0.86,115.6,2.5,0.40,0.40
+H,44.86,44.14,0.678,1.51,65.1,4.1,6.20,5.95
+S4,18.63,18.27,0.329,1.76,55.6,2.6,2.61,2.56

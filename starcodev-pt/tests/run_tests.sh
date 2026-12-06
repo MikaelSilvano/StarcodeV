@@ -15,7 +15,7 @@ if command -v md5sum >/dev/null 2>&1; then MD5="md5sum"; else MD5="md5 -r"; fi
 sum() { $MD5 "$1" | cut -d' ' -f1; }
 
 pass=0; fail=0
-for f in "$DIR"/data/*.in; do
+for f in "$DIR"/../../datasets/synthetic/*.in; do
   name=$(basename "$f" .in)
   for opt in "" "--print-clusters" "--seq-id" "--tidy" "--auto-tau" "--approx" "--exact-max 10"; do
     tag="$name|$opt"

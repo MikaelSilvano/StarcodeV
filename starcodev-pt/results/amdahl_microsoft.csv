@@ -1,0 +1,2 @@
+program,T1_s,serial_part_s,serial_fraction_percent,amdahl_limit_1_over_f,amdahl_bound_8_threads,measured_speedup_2_threads,measured_speedup_4_threads,measured_speedup_8_threads
+StarcodeV pthread,111.72,0.11,0.098,1016,7.95,1.98,3.70,7.41

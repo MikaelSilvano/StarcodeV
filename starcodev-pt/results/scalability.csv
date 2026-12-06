@@ -1,0 +1,9 @@
+program,dataset,slope_b,subset_range,points,note
+StarcodeV pthread 1 thread,microsoft,1.31,12.5%-100%,5,
+StarcodeV pthread 1 thread,jeong_op2_r1,0.57,0.5%-50%,7,exact path only
+StarcodeV pthread 1 thread,e2e_hac_q8,1.81,1%-25%,5,exact path only
+StarcodeV pthread 1 thread,e2e_fast_q8,1.91,1%-25%,5,
+StarcodeV pthread 8 thread,microsoft,1.25,12.5%-100%,5,
+StarcodeV pthread 8 thread,jeong_op2_r1,0.57,0.5%-50%,7,exact path only
+StarcodeV pthread 8 thread,e2e_hac_q8,1.79,1%-25%,5,exact path only
+StarcodeV pthread 8 thread,e2e_fast_q8,1.91,1%-50%,6,
