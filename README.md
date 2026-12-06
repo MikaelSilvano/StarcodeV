@@ -8,7 +8,7 @@ StarcodeV keeps Starcode's distance-8 graph for the first stage and applies larg
 
 ## Contents of the repository
 
-The repository contains two builds of StarcodeV and two GPU ports of Starcode. The Starcode ports serve as baselines, so that the effect of the algorithm can be separated from the effect of running on a GPU.
+The repository contains two builds of StarcodeV and two GPU ports of Starcode. The Starcode ports serve as baselines, so that the effect of the algorithm can be separated from the effect of running on a GPU. The inputs of all experiments sit in one shared folder, and every program folder holds, next to its source code, the scripts that run it and the results it produced in the thesis.
 
 | Folder | Program | Description |
 |---|---|---|
@@ -16,6 +16,20 @@ The repository contains two builds of StarcodeV and two GPU ports of Starcode. T
 | [`starcodev-gpu`](starcodev-gpu) | `starcodev_gpu`, `starcodev_seq`, `starcodev_shim` | StarcodeV on an NVIDIA GPU (23 CUDA C kernels), a sequential reference, and a CPU build of the same kernels |
 | [`scgpu_mt`](scgpu_mt) | `starcode_gpu_mt` | Starcode on the GPU with one small trie per block of sequences; it returns the same partition as `starcode -c` |
 | [`scgpu`](scgpu) | `starcode_gpu` | an earlier GPU port of Starcode with a single global trie, kept for comparison |
+| [`datasets`](datasets) | | synthetic test inputs, the Microsoft subsets, and the scripts that rebuild the Jeong and E2E subsets and compute the quality metrics |
+| [`Helper Script`](Helper%20Script) | | the two analysis scripts behind Section 3.2.1 of the thesis, which measure how Starcode fragments the Microsoft oligos |
+
+Each program folder follows the same layout:
+
+```
+<program folder>/
+├── README.md        method, build, options, results and files of that program
+├── Makefile, *.c, *.cu, *.h
+├── scripts/         run_subsets.sh (all subsets of one dataset) and, for the programs of Chapter IV, a Slurm job
+├── results/         thesis measurements as CSV files, and one folder per dataset with the cluster
+│                    files and run_summary.txt (scgpu: fingerprints only, see its README)
+└── tests/           equivalence tests (starcodev-pt and starcodev-gpu)
+```
 
 [CONVENTIONS_STARCODEV.md](CONVENTIONS_STARCODEV.md) describes how the code relates to Starcode v1.4, why StarcodeV does not use a trie, the tie-breaking rules K1 to K5, the naming conventions, and the output format.
 
@@ -48,7 +62,7 @@ make seq          # sequential reference
 make check        # compares every built binary with starcodev_seq
 ```
 
-Without a GPU, `make shim` in `starcodev-gpu`, `scgpu_mt` or `scgpu` compiles the kernels with `g++` and runs them on CPU threads. This build is sufficient to test a change to the kernel code.
+Without a GPU, `make shim` in `starcodev-gpu`, `scgpu_mt` or `scgpu` compiles the kernels with `g++` and runs them on CPU threads. This build is sufficient to test a change to the kernel code, and it prints the same clusters as the GPU build.
 
 ```sh
 ./starcodev -t 8 -i reads.txt -o clusters.txt --print-clusters --seq-id
@@ -57,9 +71,49 @@ Without a GPU, `make shim` in `starcodev-gpu`, `scgpu_mt` or `scgpu` compiles th
 
 The input contains one read per line, or `read<TAB>count`. The output follows the format of `starcode -c`, so existing scripts for Starcode can read it without changes.
 
+## Reproducing the experiments
+
+Every experiment of the thesis follows the same three steps: the script `download_<dataset>.sh` in `datasets/<dataset>/scripts` downloads one dataset and builds its subsets, a script in each program folder runs that program on every subset, and the results land in the `results` folder of the program.
+
+**1. Download the data and build the subsets.** Each download script fetches the original files from their authors, checks them, builds the subsets with the seed of the thesis (2026) and compares the result with the manifest of the dataset. The Microsoft subsets are already stored in the repository, so that step is optional.
+
+```sh
+sh datasets/microsoft/scripts/download_microsoft.sh   # 30 MB download (optional)
+sh datasets/jeong/scripts/download_jeong.sh           # roughly 15 GB on disk
+sh datasets/e2e/scripts/download_e2e.sh               # 138 MB download, several GB on disk
+```
+
+Both large scripts accept a different target folder, for example a scratch disk (`sh datasets/jeong/scripts/download_jeong.sh /scratch/jeong`); the run scripts then need `DATASETS_DIR` pointing to its parent, as shown below.
+
+**2. Run a program on every subset of a dataset.** `scripts/run_subsets.sh` exists in all four program folders and takes the name of a dataset:
+
+| Dataset name | Subsets | Folder |
+|---|---|---|
+| `microsoft` | 12.5%, 25%, 50%, 75%, 100% | `datasets/microsoft` |
+| `jeong` | 0.5%, 1%, 2%, 6.25%, 12.5%, 25%, 50%, 100% | `datasets/jeong` |
+| `e2e_hac_q8`, `e2e_fast_q8` | 1%, 2.5%, 5%, 12.5%, 25%, 50%, 75%, 100% | `datasets/e2e` |
+| `e2e_hac_qlow`, `e2e_fast_qlow` | the same sizes, reads with Q < 8 (supplementary) | `datasets/e2e` |
+
+```sh
+# examples, each started from the root of the repository
+(cd starcodev-pt && make && sh scripts/run_subsets.sh microsoft 8)
+(cd starcodev-gpu && make gpu GENCODE="..." && sh scripts/run_subsets.sh jeong)
+(cd scgpu_mt && make gpu && TIME_LIMIT=7200 sh scripts/run_subsets.sh e2e_hac_q8)
+(cd starcodev-pt && DATASETS_DIR=/scratch sh scripts/run_subsets.sh jeong 8)   # subsets in /scratch/jeong
+```
+
+The second argument is the number of threads for `starcodev-pt` and the binary for the GPU folders (for example `./starcodev_shim` on a machine without a GPU). The subsets run from the smallest to the largest. With `TIME_LIMIT=7200` a run stops after 7,200 s, as in the thesis, and the larger subsets are then skipped.
+
+**3. Read the results.** For every subset the script stores the cluster file in `results/<dataset>/` of the program folder and adds one line to `results/<dataset>/run_summary.txt`: wall time, number of clusters, mixed clusters, A_0.9, A_1.0, and the md5 (StarcodeV) or partition fingerprint (Starcode ports) that checks the output against the thesis. The CSV files next to those folders hold the measurements reported in the thesis. The run scripts measure wall time only; the time, memory and kernel figures of the thesis come from one Slurm job per subset on the evaluation server, and `scripts/benchmark.sbatch` in `starcodev-pt`, `starcodev-gpu` and `scgpu_mt` repeats that protocol:
+
+```sh
+cd starcodev-pt
+for f in /scratch/jeong/jeong_*.in; do sbatch scripts/benchmark.sbatch "$f" 8; done
+```
+
 ## Data
 
-The tests use small synthetic inputs in `starcodev-pt/tests/data` and `starcodev-gpu/tests/data`. The repository does not include the three real datasets used in the evaluation; they are available from their owners:
+All inputs live in [`datasets`](datasets), whose README describes each source, the subset procedure and the scripts. The tests of both StarcodeV builds use the 15 small inputs in `datasets/synthetic`. The five Microsoft subsets are stored in the repository as gzip files, together with a label for every read. The Jeong and E2E subsets take several GB and belong to other authors, so they are built on demand by `download_jeong.sh` and `download_e2e.sh`, and the manifests in `datasets/jeong` and `datasets/e2e` list the counts that a rebuild must reproduce.
 
 | Dataset | Source | Technology | Oligos | Reads (full set) | Ground-truth labels |
 |---|---|---|---|---|---|
@@ -74,8 +128,8 @@ The E2E data contain the same raw signal basecalled with two Guppy models, and t
 Each dataset was divided into subsets so that the growth of time and memory with data size could be measured, and so that slow CPU programs still produce measurements at small sizes. The three datasets grow in different ways, so each one was divided differently:
 
 - **Microsoft (pool scaling).** 12.5%, 25%, 50%, 75% and 100% of the oligo blocks were drawn at random with a fixed seed (2026). A selected oligo brings all of its reads, so the coverage per oligo stays constant while the number of oligos increases.
-- **Jeong OP2 R1 (coverage scaling).** 0.5%, 1%, 2%, 6.25%, 12.5%, 25% and 50% of the reads were drawn at random, plus the full set. The subsets are nested: every smaller subset is contained in the next larger one. Almost all 18,000 oligos already appear in the 2% subset, so larger subsets add coverage rather than oligos.
-- **E2E HAC and E2E fast (pool scaling).** 1%, 2.5%, 5%, 12.5%, 25%, 50%, 75% and 100% of the (oligo, orientation) units were selected, together with all of their reads.
+- **Jeong OP2 R1 (coverage scaling).** 0.5%, 1%, 2%, 6.25%, 12.5%, 25% and 50% of the reads were drawn at random with the same seed, plus the full set. The subsets are nested: every smaller subset is contained in the next larger one. Almost all 18,000 oligos already appear in the 2% subset, so larger subsets add coverage rather than oligos.
+- **E2E HAC and E2E fast (pool scaling).** 1%, 2.5%, 5%, 12.5%, 25%, 50%, 75% and 100% of the (oligo, orientation) units were selected with the same seed, together with all of their reads.
 
 | Dataset | Subsets | Reads | Unique sequences | Labelled oligos / units |
 |---|---|---|---|---|
@@ -86,14 +140,20 @@ Each dataset was divided into subsets so that the growth of time and memory with
 
 The unique-sequence column reflects the sequencing technology. Many Illumina reads in Jeong are identical, so 21.3 million reads collapse to 4.1 million distinct sequences; the E2E fast reads contain so many errors that almost none of them repeat.
 
+## Helper scripts
+
+The folder [`Helper Script`](Helper%20Script) holds the two Python scripts behind the preliminary analysis in Section 3.2.1 of the thesis, which established why StarcodeV was needed. `fragmentation_analysis.py` maps every read of the `starcode -c -d 8` output on the full Microsoft set back to its oligo. It counts how many oligos Starcode keeps in a single cluster (129 of 9,984) and lists the read pairs of oligo 4007 that lie within distance 8 (7 of 91). `distance_distribution.py` samples 400,000 read pairs within blocks and 400,000 between blocks and reports their edit distances: only 24.3% of the pairs within a block lie within distance 8, while no sampled pair from two different blocks comes closer than 26. The README of that folder explains the inputs, the commands and the expected output.
+
 ## Evaluation setup
 
 All measurements come from one server with an Intel Core Ultra 7 265KF (8 performance cores used), an NVIDIA GeForce RTX 5070 with 12 GB of memory, CUDA 13.3 and gcc 15.2. Each configuration (dataset, subset, program) ran once as a separate Slurm job with a limit of 7,200 s. Runs that exceeded the limit are marked TS (*tidak selesai*, not finished), and runs that exhausted host memory are marked OOM. When a program did not finish at one size, larger sizes of the same condition were not attempted and are also marked TS.
 
 - **Time.** CPU programs report wall-clock time from GNU time. GPU programs report the duration of an NVIDIA Nsight Systems session, which includes CUDA context creation and has a resolution of about 0.25 s; GPU runs shorter than about 2 s therefore look slower than they are.
 - **Memory.** Host memory is the maximum resident set size from GNU time. GPU memory is the peak device allocation reported by Nsight Systems. The host memory of GPU programs comes from separate runs without the profiler.
-- **Quality.** A_γ is the share of oligos (or E2E units) C for which some cluster P contains only reads of C and more than γ·|C| of them. A_0.9 allows a cluster to miss up to 10% of the reads of its oligo; A_1.0 requires every read. A cluster is *mixed* when it contains reads from more than one oligo.
-- **Equivalence.** Implementations of the same algorithm must return the same partition. StarcodeV builds are compared by the md5 of the output file, and Starcode builds by an order-independent fingerprint of the cluster sets (the hashes of all clusters summed modulo M, following the AdHASH construction of Bellare and Micciancio, 1997, and reported together with the numbers of clusters, members and reads).
+- **Quality.** A_γ is the share of oligos (or E2E units) C for which some cluster P contains only reads of C and more than γ·|C| of them. A_0.9 allows a cluster to miss up to 10% of the reads of its oligo; A_1.0 requires every read. A cluster is *mixed* when it contains reads from more than one oligo. `datasets/common/evaluate_quality.py` computes these metrics.
+- **Equivalence.** Implementations of the same algorithm must return the same partition. StarcodeV builds are compared by the md5 of the `--print-clusters` output, and Starcode builds by an order-independent fingerprint of the cluster sets: the first 8 bytes of the md5 of every cluster's sorted member list, read as a little-endian integer and summed modulo 2^64, following the AdHASH construction of Bellare and Micciancio (1997) and reported together with the numbers of clusters, members and reads. `datasets/common/cluster_fingerprint.py` computes it.
+
+The tables below summarise the measurements. The complete values for every subset are stored as CSV files in the `results` folder of each program: StarcodeV in [`starcodev-pt/results`](starcodev-pt/results) and [`starcodev-gpu/results`](starcodev-gpu/results), Starcode GPU multi-trie together with the Starcode v1.4 CPU baseline in [`scgpu_mt/results`](scgpu_mt/results), and the preliminary study of the single-trie port in [`scgpu/results`](scgpu/results).
 
 ## Results
 
